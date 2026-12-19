@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carol Class: God Rest Ye Merry, Gentlemen</title>
+<meta name="claude:search" content="An interactive English lesson for teen ESL students built around the Christmas carol God Rest Ye Merry, Gentlemen. Students listen, fill in blanks, match vocabulary, do dictation with text to speech, and practise pronunciation with speech recognition. Looks like a festive evergreen and holly game board.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#12372a;--panel:#fbf7f0;--ink:#1d2b24;--red:#c1272d;--gold:#f2b632;--green:#1f6b4f;--soft:#e9e2d3;--ok:#1f8a4c;--bad:#c1272d;--hl:#fff3cf;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b2219;--panel:#1b2b24;--ink:#f1ece0;--soft:#2c4036;--hl:#4a3f17}}
+:root[data-theme="dark"]{--bg:#0b2219;--panel:#1b2b24;--ink:#f1ece0;--soft:#2c4036;--hl:#4a3f17}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif;min-height:100vh}
+header{text-align:center;padding:22px 14px 8px;color:#fff}
+h1{margin:0;font-size:clamp(26px,6vw,44px);letter-spacing:.5px}
+header p{margin:4px 0 0;color:var(--gold)}
+.stars{font-size:15px;letter-spacing:6px;opacity:.8}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg)}
+nav button{font:inherit;border:2px solid var(--gold);background:transparent;color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--gold);color:#3a2a00;font-weight:600}
+main{max-width:760px;margin:0 auto;padding:6px 14px 40px}
+section{background:var(--panel);border-radius:18px;padding:20px;border-top:8px solid var(--red)}
+section[hidden]{display:none}
+h2{margin:0 0 6px;color:var(--red)}
+.btn{font:inherit;font-weight:600;border:0;border-radius:12px;padding:10px 16px;background:var(--green);color:#fff;cursor:pointer;margin:4px 4px 4px 0;text-decoration:none;display:inline-block}
+.btn.red{background:var(--red)}.btn.gold{background:var(--gold);color:#3a2a00}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.verse{margin:14px 0;padding:10px 14px;border-left:5px solid var(--green);background:var(--soft);border-radius:0 12px 12px 0}
+.verse.ch{border-color:var(--red)}
+.line{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:3px 4px;cursor:pointer;border-radius:8px}
+.line:hover,.line.on{background:var(--hl)}
+.big{font-size:22px;margin:12px 0}
+.gap{display:inline-block;min-width:80px;border-bottom:3px dashed var(--red);text-align:center;color:var(--red);font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.opts button{font:inherit;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:transparent;color:var(--ink);cursor:pointer}
+.opts button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts button.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.score{float:right;background:var(--gold);color:#3a2a00;border-radius:999px;padding:2px 14px;font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.cols button{font:inherit;text-align:left;padding:10px;border-radius:12px;border:2px solid var(--green);background:transparent;color:var(--ink);cursor:pointer}
+.cols button.sel{background:var(--hl);border-color:var(--gold)}
+.cols button.done{background:var(--ok);color:#fff;border-color:var(--ok);cursor:default}
+.cols button.shake{animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+input[type=text]{width:100%;font:inherit;padding:12px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:#fff}
+.res{margin:10px 0;font-size:20px}
+.res .ok{background:var(--ok);color:#fff;border-radius:6px;padding:0 5px;margin-right:3px}
+.res .no{background:var(--bad);color:#fff;border-radius:6px;padding:0 5px;margin-right:3px;text-decoration:line-through}
+.res .miss{border-bottom:3px dashed var(--bad);margin-right:3px}
+.msg{min-height:1.6em;font-weight:600}
+.small{font-size:14px;opacity:.85}
+.mic{width:76px;height:76px;border-radius:50%;font-size:32px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.mic.rec{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(193,39,45,.3)}}
+@media (prefers-reduced-motion:reduce){.mic.rec,.cols button.shake{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="stars" aria-hidden="true">★ ✦ ★ ✦ ★</div>
+<h1>God Rest Ye Merry, Gentlemen</h1>
+<p>Learn the carol: listen, play, sing!</p>
+</header>
+<nav role="tablist" id="tabs"></nav>
+<main>
+<section id="listen"></section>
+<section id="fill" hidden></section>
+<section id="match" hidden></section>
+<section id="dict" hidden></section>
+<section id="speak" hidden></section>
+</main>
+<script>
+const V=[
+["God rest ye merry gentlemen","Let nothing you dismay","Remember Christ our Savior","Was born on Christmas Day","To save us all from Satan’s pow’r","When we were gone astray"],
+["In Bethlehem, in Israel","This blessed Babe was born","And laid within a manger","Upon this blessed morn","The which His Mother Mary","Did nothing take in scorn"],
+["Fear not then, said the Angel","Let nothing you affright","This day is born a Savior","Of a pure Virgin bright","To free all those who trust in Him","From Satan’s pow’r and might"]];
+const CH=["Oh tidings of comfort and joy","Comfort and joy","Oh tidings of comfort and joy"];
+const ALL=[...V.flat(),...CH];
+const WORDS=[["merry","happy and cheerful"],["dismay","to make someone worried or sad"],["Savior","a person who rescues you"],["astray","lost, away from the right path"],["tidings","news"],["comfort","a feeling of being safe and calm"],["manger","a box that holds food for animals"],["blessed","holy, special"],["scorn","a feeling that someone is bad or stupid"],["affright","to frighten"],["morn","morning"],["might","great strength"]];
+const KEY=["merry","gentlemen","dismay","Savior","Christmas","astray","tidings","comfort","joy","Bethlehem","manger","blessed","morn","scorn","Angel","Virgin","bright","trust","might","free","born","laid","save"];
+const $=id=>document.getElementById(id);
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const norm=s=>s.toLowerCase().replace(/pow[’']r/g,"power").replace(/[’']/g,"'").replace(/[^a-z' ]/g," ").split(/\s+/).filter(Boolean);
+let score=0;
+const TABS=[["listen","🎧 Listen"],["fill","✏️ Fill in"],["match","🧩 Match"],["dict","👂 Dictation"],["speak","🎤 Speak"]];
+const nav=$("tabs");
+TABS.forEach(([id,l],i)=>{const b=document.createElement("button");b.textContent=l;b.setAttribute("role","tab");b.setAttribute("aria-selected",i==0);b.onclick=()=>{stopAll();TABS.forEach(([x],j)=>{$(x).hidden=x!=id;nav.children[j].setAttribute("aria-selected",x==id)})};nav.appendChild(b)});
+
+/* speech out */
+function say(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/pow’r/g,"power"));u.lang="en-GB";u.rate=rate||.85;speechSynthesis.speak(u)}catch(e){}}
+function stopAll(){try{speechSynthesis.cancel()}catch(e){}if(rec)try{rec.abort()}catch(e){}}
+
+/* LISTEN */
+(function(){
+let h=`<h2>Listen and read</h2><p>Play the real song, then tap any line to hear it read slowly.</p>
+<a class="btn red" href="https://youtu.be/ku7ohU1IGls?si=uERB--vjqC7u-vTl" target="_blank" rel="noopener">▶ Play the song on YouTube</a>
+<button class="btn gold" id="all">🔊 Read the whole carol</button>`;
+V.forEach((v,i)=>{h+=`<div class="verse"><b>Verse ${i+1}</b>`+v.map(l=>`<button class="line">${l}</button>`).join("")+`</div><div class="verse ch"><b>Chorus</b>`+CH.map(l=>`<button class="line">${l}</button>`).join("")+`</div>`});
+$("listen").innerHTML=h;
+$("listen").querySelectorAll(".line").forEach(b=>b.onclick=()=>{$("listen").querySelectorAll(".on").forEach(x=>x.classList.remove("on"));b.classList.add("on");say(b.textContent)});
+$("all").onclick=()=>say(ALL.join(". "),.8);
+})();
+
+/* FILL */
+let fq;
+function fillNew(){
+const l=pick(ALL.filter(x=>KEY.some(k=>norm(x).includes(k.toLowerCase()))));
+const ks=KEY.filter(k=>norm(l).includes(k.toLowerCase()));const ans=pick(ks);
+const re=new RegExp("\\b"+ans+"\\b","i");const shown=l.replace(re,"<span class='gap'>?</span>");
+const real=l.match(re)[0];
+const opts=shuf([real,...shuf(KEY.filter(k=>k!=ans)).slice(0,3)]);
+$("fill").querySelector("#fq").innerHTML=`<div class="big">${shown}</div><div class="opts">${opts.map(o=>`<button>${o}</button>`).join("")}</div><div class="msg"></div>`;
+const box=$("fq");
+box.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+if(box.querySelector(".right"))return;
+if(b.textContent.toLowerCase()==ans.toLowerCase()){b.classList.add("right");score++;$("sc").textContent="⭐ "+score;box.querySelector(".gap").textContent=real;box.querySelector(".msg").textContent="🎉 Yes! Great job!";say(l)}
+else{b.classList.add("wrong");box.querySelector(".msg").textContent="Not that one. Try again!"}});
+}
+$("fill").innerHTML=`<span class="score" id="sc">⭐ 0</span><h2>Fill in the blank</h2><p>Choose the missing word.</p><div id="fq"></div><button class="btn" id="fn">Next line ➜</button>`;
+$("fn").onclick=fillNew;fillNew();
+
+/* MATCH */
+function matchNew(){
+const set=shuf(WORDS).slice(0,6);let sel=null,left=set.length;
+const L=shuf(set),R=shuf(set);
+$("mb").innerHTML=`<div class="cols"><div>${L.map(w=>`<button data-w="${w[0]}">${w[0]}</button>`).join("")}</div><div>${R.map(w=>`<button data-m="${w[0]}">${w[1]}</button>`).join("")}</div></div><div class="msg" id="mm"></div>`;
+const bs=[...$("mb").querySelectorAll("button")];
+bs.forEach(b=>{b.style.display="block";b.style.width="100%";b.style.marginBottom="8px";b.onclick=()=>{
+if(b.classList.contains("done"))return;
+if(b.dataset.w){bs.filter(x=>x.dataset.w).forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b;say(b.dataset.w,.8);return}
+if(!sel){$("mm").textContent="Pick a word first 👈";return}
+if(sel.dataset.w==b.dataset.m){sel.className=b.className="done";sel=null;left--;score++;$("sc").textContent="⭐ "+score;$("mm").textContent=left?"✔ Correct!":"🎄 All matched! Press New words to play again."}
+else{b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),300);$("mm").textContent="Try again!"}}});
+}
+$("match").innerHTML=`<h2>Match the words</h2><p>Tap a word, then tap its meaning. Words are from the carol.</p><div id="mb"></div><button class="btn" id="mn">New words ➜</button>`;
+$("mn").onclick=matchNew;matchNew();
+
+/* DICTATION */
+let dl="";
+function dictNew(){dl=pick(ALL);$("dr").innerHTML="";$("di").value="";say(dl,.7)}
+$("dict").innerHTML=`<h2>Dictation</h2><p>Listen, then type what you hear. (Use headphones!)</p>
+<button class="btn gold" id="dp">🔊 Play</button><button class="btn gold" id="ds">🐢 Slow</button><button class="btn" id="dn">New line ➜</button>
+<input type="text" id="di" placeholder="Type the line here…" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button class="btn red" id="dc">Check ✔</button><div class="res" id="dr"></div>`;
+$("dp").onclick=()=>say(dl,.85);$("ds").onclick=()=>say(dl,.5);$("dn").onclick=dictNew;
+function diff(target,got){const t=norm(target),g=norm(got);let h="",c=0;
+t.forEach((w,i)=>{if(g[i]==w){h+=`<span class="ok">${w}</span>`;c++}else if(g[i]){h+=`<span class="no">${g[i]}</span><span class="ok">${w}</span>`}else h+=`<span class="miss">${w}</span>`});
+return[h,Math.round(c/t.length*100)]}
+$("dc").onclick=()=>{const[h,p]=diff(dl,$("di").value);$("dr").innerHTML=h+`<div class="msg">${p==100?"🎉 Perfect! ":p>60?"Nice! ":"Keep trying: "}${p}%</div>`;if(p==100){score++;}};
+dl=pick(ALL);
+
+/* SPEAK */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,sl=pick(ALL);
+$("speak").innerHTML=`<h2>Say it!</h2><p>Read the line out loud. The computer listens and checks your pronunciation.</p>
+<div class="big" id="sline"></div><button class="btn gold" id="sh">🔊 Hear it first</button><button class="btn" id="sn">Next line ➜</button><br>
+<button class="mic" id="mic" aria-label="Start speaking">🎤</button><div class="res" id="sr"></div><div class="msg" id="smsg"></div>
+<p class="small">Works best in Chrome, Edge or Safari. Allow the microphone when asked.</p>`;
+function sShow(){$("sline").textContent=sl;$("sr").innerHTML="";$("smsg").textContent=""}
+sShow();
+$("sh").onclick=()=>say(sl);$("sn").onclick=()=>{sl=pick(ALL);sShow()};
+$("mic").onclick=()=>{
+if(!SR){$("smsg").textContent="Speech recognition is not available in this browser. Try Chrome on a computer or Android.";return}
+try{rec=new SR();rec.lang="en-US";rec.interimResults=false;rec.maxAlternatives=3;
+rec.onstart=()=>{$("mic").classList.add("rec");$("smsg").textContent="Listening… sing or say the line!"};
+rec.onend=()=>$("mic").classList.remove("rec");
+rec.onerror=e=>{$("smsg").textContent=e.error=="not-allowed"?"Please allow the microphone, then try again.":"I couldn’t hear you. Try again!"};
+rec.onresult=e=>{const heard=e.results[0][0].transcript;const g=norm(heard),t=norm(sl);let h="",c=0;
+t.forEach(w=>{if(g.includes(w)){h+=`<span class="ok">${w}</span>`;c++}else h+=`<span class="miss">${w}</span>`});
+const p=Math.round(c/t.length*100);$("sr").innerHTML=h;
+$("smsg").innerHTML=(p>=85?"🌟 Excellent! ":p>=50?"👍 Good try! ":"Try again slowly. ")+p+"%<br><span class='small'>I heard: "+heard+"</span>";if(p>=85)score++};
+rec.start()}catch(e){$("smsg").textContent="Could not start the microphone."}};
+</script>
+</body>
+</html>
